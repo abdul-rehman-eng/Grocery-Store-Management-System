@@ -141,7 +141,7 @@ No external database server is required.
 
 **Abdul-Rehman**
 
-GitHub: [Your GitHub Profile](https://github.com/abdul-rehman-eng)
+GitHub: https://github.com/abdul-rehman-eng
 
 
 This project is available under the MIT License. See the `LICENSE` file for details.
