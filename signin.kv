@@ -1,0 +1,72 @@
+<FlatButton@ButtonBehavior+Label>
+    font_size: 16
+
+<SignWindow>:
+    id: main_win
+    orientation: "vertical"
+    spacing: 10
+    space_x: self.size[0]/3
+    md_bg_color: app.theme_cls.bg_normal
+
+    MDTopAppBar:
+        title: "Access Control"
+        md_bg_color: app.theme_cls.primary_color
+
+    AnchorLayout:
+        anchor_x: 'center'
+        anchor_y: 'center'
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: 10
+            size_hint_y: None
+            size_hint_x: None
+            width: 300
+            height: 240
+            # Info label for error/success messages
+            MDLabel:
+                id: info
+                text: ""
+                markup: True
+                theme_text_color: "Error"
+                size_hint_y: None
+                height: 40
+            # Username input field
+            MDTextField:
+                id: username_field
+                hint_text: "Username"
+                mode: "rectangle"
+                size_hint_y: None
+                height: 48
+                on_text_validate: pwd_field.focus = True
+            # Spacer to separate username and password fields
+            Widget:
+                size_hint_y: None
+                height: 8
+            # Password input field with eye icon to show/hide password
+            RelativeLayout:
+                size_hint_y: None
+                height: 48
+                MDTextField:
+                    id: pwd_field
+                    hint_text: "Password"
+                    mode: "rectangle"
+                    password: True
+                    password_mask: "*"
+                    size_hint_y: None
+                    height: 48
+                    pos_hint: {"center_x": 0.5, "center_y": 0.5}
+                MDIconButton:
+                    id: eye_button
+                    icon: "eye-off"
+                    size_hint: None, None
+                    size: 32, 32
+                    pos_hint: {"right": 0.97, "center_y": 0.5}
+                    on_press: root.show_password(True)   # Show password when pressed
+                    on_release: root.show_password(False) # Hide password when released
+            # Sign In button
+            MDRaisedButton:
+                text: "Sign In"
+                md_bg_color: app.theme_cls.primary_color
+                size_hint_y: None
+                height: 48
+                on_release: root.validate_user()
