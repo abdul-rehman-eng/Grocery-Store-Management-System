@@ -1,0 +1,130 @@
+#:kivy 2.0.0
+
+<InventoryScreen>:
+    name: "inventory"
+    on_enter: app.load_inventory()
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: 10
+        spacing: 10
+
+        MDTopAppBar:
+            title: "Inventory"
+            left_action_items: [["arrow-left", lambda x: app.get_nav_drawer().set_state("toggle")]]
+
+        MDTextField:
+            id: product_input
+            hint_text: "Enter product name"
+
+        MDTextField:
+            id: code_input
+            hint_text: "Product Code"
+            readonly: True
+            disabled: True
+
+        MDTextField:
+            id: quantity_input
+            hint_text: "Enter quantity"
+            input_filter: "int"
+
+        MDTextField:
+            id: price_input
+            hint_text: "Enter price"
+            input_filter: "float"
+
+        MDTextField:
+            id: description_input
+            hint_text: "Enter description"
+
+        MDRaisedButton:
+            text: "Add to Inventory"
+            pos_hint: {"center_x": 0.5}
+            on_release: app.add_item()
+
+        MDLabel:
+            id: error_label
+            text: ""
+            halign: "center"
+            theme_text_color: "Error"
+            size_hint_y: None
+            height: "20dp"
+
+        MDLabel:
+            text: "Inventory List"
+            halign: "center"
+            theme_text_color: "Secondary"
+
+        MDBoxLayout:
+            size_hint_y: None
+            height: "30dp"
+            padding: "10dp"
+            spacing: "5dp"
+
+            MDLabel:
+                text: "Code"
+                bold: True
+                size_hint_x: 0.1
+
+            MDLabel:
+                text: "Product"
+                bold: True
+                size_hint_x: 0.2
+
+            MDLabel:
+                text: "Quantity per unit"
+                bold: True
+                size_hint_x: 0.2
+
+            MDLabel:
+                text: "Price per unit (Rs.)"
+                bold: True
+                size_hint_x: 0.2
+
+            MDLabel:
+                text: "Description"
+                bold: True
+                size_hint_x: 0.35
+
+        ScrollView:
+            MDList:
+                id: inventory_list
+
+<InventoryListItem@BoxLayout>:
+    code: ''
+    product_name: ''
+    quantity: ''
+    price: ''
+    description: ''
+    size_hint_y: None
+    height: "30dp"
+    padding: "5dp"
+    spacing: "5dp"
+    MDLabel:
+        text: root.code
+        size_hint_x: 0.1
+    MDLabel:
+        text: root.product_name
+        size_hint_x: 0.28
+    MDLabel:
+        text: root.quantity
+        size_hint_x: 0.15
+    MDLabel:
+        text: root.price
+        size_hint_x: 0.15
+    MDLabel:
+        text: root.description
+        size_hint_x: 0.3
+    MDIconButton:
+        id: edit_button
+        icon: "arrow-right"
+        size_hint_x: 0.07
+        size_hint_y: 1
+        pos_hint: {"center_y": 0.5}
+        on_release: app.fill_product_info(root)
+    MDIconButton:
+        id: delete_button
+        icon: "trash-can"
+        size_hint_x: 0.07
+        size_hint_y: 1
+        pos_hint: {"center_y": 0.5}
+        on_release: app.delete_product(root) 

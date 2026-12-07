@@ -1,0 +1,100 @@
+code;name;quantity;price;description
+P001;Bread;50;61.57;Whole Wheat Bread 921g
+P002;Juice;5;274.66;Orange Juice 562g
+P003;Salt;0;458.26;Iodized Salt 930g
+P004;Coffee;0;106.56;Instant Coffee 332g
+P005;Rice;27;263.91;Basmati Rice 434g
+P006;Lentils;35;47.33;Red Lentils 832g
+P007;Bread;68;476.74;Whole Wheat Bread 513g
+P008;Salt;89;174.48;Iodized Salt 666g
+P009;Rice;6;495.35;Basmati Rice 324g
+P010;Soap;21;105.96;Bath Soap 972g
+P011;Biscuits;97;284.39;Cream Biscuits 699g
+P012;Coffee;75;340.90;Instant Coffee 568g
+P013;Toothpaste;39;300.56;Mint Toothpaste 399g
+P014;Salt;0;78.46;Iodized Salt 467g
+P015;Biscuits;19;15.83;Cream Biscuits 836g
+P016;Soap;16;39.77;Bath Soap 392g
+P017;Sugar;53;295.08;White Sugar 655g
+P018;Lentils;87;359.52;Red Lentils 459g
+P019;Cereal;20;284.10;Corn Flakes 448g
+P020;Flour;94;413.71;Wheat Flour 927g
+P021;Cheese;20;177.74;Cheddar Cheese 805g
+P022;Butter;200;154.57;Salted Butter 996g
+P023;Butter;55;300.16;Salted Butter 539g
+P024;Bread;46;199.24;Whole Wheat Bread 456g
+P025;Cereal;40;197.32;Corn Flakes 528g
+P026;Coffee;6;200.57;Instant Coffee 982g
+P027;Cheese;49;433.20;Cheddar Cheese 528g
+P028;Bread;28;142.81;Whole Wheat Bread 413g
+P029;Tea;61;90.25;Green Tea 412g
+P030;Cheese;3;75.04;Cheddar Cheese 978g
+P031;Flour;92;295.73;Wheat Flour 602g
+P032;Butter;64;332.84;Salted Butter 860g
+P033;Milk;23;184.66;Dairy Milk 565g
+P034;Coffee;11;404.72;Instant Coffee 333g
+P035;Snacks;35;285.97;Potato Chips 308g
+P036;Milk;20;53.11;Dairy Milk 352g
+P037;Cheese;42;387.98;Cheddar Cheese 825g
+P038;Salt;74;302.34;Iodized Salt 766g
+P039;Biscuits;18;65.32;Cream Biscuits 449g
+P040;Cheese;21;329.28;Cheddar Cheese 881g
+P041;Soap;4;358.47;Bath Soap 543g
+P042;Sugar;19;72.73;White Sugar 729g
+P043;Bread;55;403.02;Whole Wheat Bread 577g
+P044;Cheese;28;185.00;Cheddar Cheese 625g
+P045;Juice;89;264.74;Orange Juice 977g
+P046;Juice;0;158.68;Orange Juice 537g
+P047;Biscuits;39;200.19;Cream Biscuits 793g
+P048;Shampoo;92;211.35;Herbal Shampoo 932g
+P049;Salt;86;133.11;Iodized Salt 297g
+P050;Milk;95;391.14;Dairy Milk 316g
+P051;Oil;26;394.18;Cooking Oil 940g
+P052;Cheese;76;363.62;Cheddar Cheese 941g
+P053;Bread;52;286.93;Whole Wheat Bread 655g
+P054;Shampoo;66;262.18;Herbal Shampoo 478g
+P055;Sugar;89;236.77;White Sugar 511g
+P057;Coffee;26;245.34;Instant Coffee 468g
+P058;Snacks;47;15.27;Potato Chips 543g
+P059;Tea;15;202.79;Green Tea 594g
+P060;Juice;35;359.61;Orange Juice 421g
+P061;Flour;90;365.94;Wheat Flour 850g
+P062;Shampoo;41;131.15;Herbal Shampoo 380g
+P063;Lentils;1;429.38;Red Lentils 692g
+P064;Toothpaste;76;277.04;Mint Toothpaste 267g
+P065;Rice;30;424.51;Basmati Rice 804g
+P066;Oil;37;352.41;Cooking Oil 655g
+P067;Oil;31;125.56;Cooking Oil 465g
+P068;Coffee;79;234.25;Instant Coffee 399g
+P069;Butter;47;112.46;Salted Butter 830g
+P070;Eggs;1;257.99;Farm Fresh Eggs 666g
+P071;Soap;55;47.68;Bath Soap 959g
+P072;Cheese;73;309.04;Cheddar Cheese 295g
+P073;Milk;43;147.07;Dairy Milk 798g
+P074;Lentils;32;462.85;Red Lentils 435g
+P075;Milk;89;140.02;Dairy Milk 309g
+P076;Shampoo;81;114.24;Herbal Shampoo 845g
+P077;Shampoo;97;32.67;Herbal Shampoo 522g
+P078;Sugar;24;16.65;White Sugar 499g
+P079;Toothpaste;25;154.35;Mint Toothpaste 925g
+P080;Bread;69;339.69;Whole Wheat Bread 913g
+P081;Tea;43;419.04;Green Tea 701g
+P082;Juice;41;129.22;Orange Juice 741g
+P083;Salt;79;405.86;Iodized Salt 577g
+P084;Eggs;11;407.99;Farm Fresh Eggs 809g
+P085;Bread;32;397.86;Whole Wheat Bread 349g
+P086;Cheese;8;360.00;Cheddar Cheese 926g
+P087;Salt;37;284.51;Iodized Salt 480g
+P088;Flour;85;214.16;Wheat Flour 354g
+P089;Sugar;41;250.45;White Sugar 285g
+P090;Salt;8;441.16;Iodized Salt 502g
+P091;Sugar;16;385.68;White Sugar 484g
+P092;Shampoo;97;171.00;Herbal Shampoo 417g
+P093;Snacks;57;259.51;Potato Chips 639g
+P094;Juice;15;157.01;Orange Juice 957g
+P095;Snacks;2;394.73;Potato Chips 764g
+P096;Sugar;51;141.70;White Sugar 452g
+P097;Flour;83;250.58;Wheat Flour 808g
+P098;Shampoo;79;203.05;Herbal Shampoo 340g
+P099;Coffee;32;285.78;Instant Coffee 669g
+P100;Shampoo;12;308.90;Herbal Shampoo 694g
