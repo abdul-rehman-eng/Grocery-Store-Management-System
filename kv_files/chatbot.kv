@@ -1,0 +1,92 @@
+#:kivy 2.0.0
+
+<ChatBubble@MDBoxLayout>:
+    orientation: 'horizontal'
+    size_hint_y: None
+    height: self.minimum_height
+    padding: [0, 0, 0, 0]
+    spacing: 0
+    Widget:
+        size_hint_x: None
+        width: 60 if root.halign == 'left' else 0
+    MDCard:
+        size_hint_x: 0.6
+        size_hint_y: None
+        height: self.minimum_height
+        padding: [16, 10, 16, 10]
+        md_bg_color: root.bg_color
+        elevation: 6
+        shadow_softness: 0.25
+        shadow_offset: [0, 2]
+        radius: [18, 18, 18, 18]
+        max_width: 400
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_x: 1
+            size_hint_y: None
+            height: self.minimum_height
+            MDLabel:
+                text: root.text
+                theme_text_color: 'Custom'
+                text_color: root.text_color
+                halign: root.halign
+                valign: 'middle'
+                size_hint_x: 1
+                size_hint_y: None
+                height: self.texture_size[1] + 20
+            MDLabel:
+                text: root.timestamp if hasattr(root, 'timestamp') else ""
+                font_style: "Caption"
+                theme_text_color: "Hint"
+                halign: root.halign
+                size_hint_y: None
+                height: self.texture_size[1] + 2
+    Widget:
+        size_hint_x: None
+        width: 60 if root.halign == 'right' else 0
+
+<ChatbotScreen>:
+    name: "chatbot"
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: 0
+        spacing: 0
+
+        MDTopAppBar:
+            title: "AI Chatbot"
+            left_action_items: [["arrow-left", lambda x: app.get_nav_drawer().set_state("toggle")]]
+
+        MDBoxLayout:
+            orientation: "vertical"
+            md_bg_color: 0.97, 0.97, 0.97, 1
+            padding: [0, 0, 0, 0]
+            spacing: 0
+            size_hint_y: 1
+            ScrollView:
+                id: chatbot_scroll
+                BoxLayout:
+                    id: chatbot_history
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: self.minimum_height
+                    on_children: self.height = self.minimum_height; app.scroll_to_latest()
+                    spacing: 24
+                    padding: [18, 18, 18, 18]
+
+        MDBoxLayout:
+            size_hint_y: None
+            height: "56dp"
+            padding: [12, 8, 12, 8]
+            spacing: 10
+            md_bg_color: 0.97, 0.97, 0.97, 1
+            radius: [0, 0, 18, 18]
+            MDTextField:
+                id: chatbot_input
+                hint_text: "Ask me anything about your store..."
+                multiline: False
+                on_text_validate: app.on_chatbot_send()
+                size_hint_x: 0.85
+            MDRaisedButton:
+                text: "Send"
+                size_hint_x: 0.15
+                on_release: app.on_chatbot_send() 

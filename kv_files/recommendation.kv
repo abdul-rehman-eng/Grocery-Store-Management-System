@@ -1,0 +1,52 @@
+#:kivy 2.0.0
+
+<RecommendationScreen>:
+    name: "recommendation"
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: 16
+        spacing: 12
+
+        MDTopAppBar:
+            title: "Product Recommendations"
+            left_action_items: [["arrow-left", lambda x: app.get_nav_drawer().set_state("toggle")]]
+
+        MDLabel:
+            text: "Select a product from the list to see what is commonly bought together, or view top combinations."
+            halign: "center"
+            theme_text_color: "Secondary"
+            size_hint_y: None
+            height: "32dp"
+
+        MDBoxLayout:
+            orientation: "horizontal"
+            spacing: 16
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_x: 0.35
+                MDLabel:
+                    text: "Products"
+                    halign: "center"
+                    theme_text_color: "Secondary"
+                    size_hint_y: None
+                    height: "32dp"
+                ScrollView:
+                    MDList:
+                        id: product_list_recommendation
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_x: 0.65
+                MDRaisedButton:
+                    text: "Show Top Combinations"
+                    pos_hint: {"center_x": 0.5}
+                    on_release: app.show_recommendations_for_selected()
+                ScrollView:
+                    MDList:
+                        id: recommendation_list
+
+        MDLabel:
+            text: "Recommendations are based on commonly purchased combinations in your store."
+            halign: "center"
+            theme_text_color: "Hint"
+            size_hint_y: None
+            height: "32dp" 

@@ -1,0 +1,164 @@
+#:kivy 2.0.0
+
+<BillingScreen>:
+    name: "billing"
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 20
+
+        MDTopAppBar:
+            title: "Billing"
+            left_action_items: [["arrow-left", lambda x: app.get_nav_drawer().set_state("toggle")]]
+
+        # Product selection block
+        MDLabel:
+            text: "Select Product to Add to Bill"
+            halign: "left"
+            theme_text_color: "Secondary"
+            size_hint_y: None
+            height: "30dp"
+
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint_y: None
+            height: "200dp"
+            spacing: 20
+
+            ScrollView:
+                size_hint_x: 0.6
+                MDList:
+                    id: billing_product_list
+
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_x: 0.4
+                spacing: 10
+
+                MDLabel:
+                    id: billing_selected_product
+                    text: "Product: -"
+                    halign: "left"
+                    size_hint_y: None
+                    height: "30dp"
+
+                MDLabel:
+                    id: billing_selected_price
+                    text: "Price: -"
+                    halign: "left"
+                    size_hint_y: None
+                    height: "30dp"
+
+                MDTextField:
+                    id: quantity_input_billing
+                    hint_text: "Quantity"
+                    input_filter: "int"
+                    size_hint_x: 1
+
+                MDRaisedButton:
+                    text: "Add to Bill"
+                    size_hint_x: 1
+                    on_release: app.add_to_bill()
+
+        # Bill summary
+        MDLabel:
+            text: "Bill Summary"
+            halign: "left"
+            theme_text_color: "Secondary"
+            size_hint_y: None
+            height: "30dp"
+
+        # Bill list header
+        MDBoxLayout:
+            size_hint_y: None
+            height: "30dp"
+            padding: "5dp"
+            spacing: "5dp"
+            MDLabel:
+                text: "Product"
+                bold: True
+                size_hint_x: 0.4
+                halign: "left"
+            MDLabel:
+                text: "Quantity"
+                bold: True
+                size_hint_x: 0.15
+                halign: "center"
+            MDLabel:
+                text: "Price"
+                bold: True
+                size_hint_x: 0.2
+                halign: "center"
+            MDLabel:
+                text: "Subtotal"
+                bold: True
+                size_hint_x: 0.25
+                halign: "center"
+
+        ScrollView:
+            size_hint_y: 0.5
+            MDList:
+                id: bill_list_items
+
+        # Total and invoice
+        MDBoxLayout:
+            size_hint_y: None
+            height: "40dp"
+            spacing: 10
+
+            MDLabel:
+                text: "Discount (%)"
+                size_hint_x: 0.3
+                halign: "right"
+
+            MDTextField:
+                id: discount_input_billing
+                hint_text: "0"
+                input_filter: "float"
+                size_hint_x: 0.2
+                on_text: app.calculate_total()
+
+            MDLabel:
+                text: "Total:"
+                size_hint_x: 0.2
+                halign: "right"
+
+            MDLabel:
+                id: total_label_billing
+                text: "0.00"
+                size_hint_x: 0.3
+                halign: "left"
+
+        MDRaisedButton:
+            text: "Generate Invoice"
+            size_hint_y: None
+            height: "40dp"
+            on_release: app.generate_invoice_and_clear()
+
+<BillListItem@BoxLayout>:
+    size_hint_y: None
+    height: "30dp"
+    padding: "5dp"
+    spacing: "5dp"
+    MDLabel:
+        text: root.product_name if hasattr(root, 'product_name') else ""
+        size_hint_x: 0.35
+        halign: "left"
+    MDLabel:
+        text: root.quantity if hasattr(root, 'quantity') else ""
+        size_hint_x: 0.15
+        halign: "center"
+    MDLabel:
+        text: root.price if hasattr(root, 'price') else ""
+        size_hint_x: 0.2
+        halign: "center"
+    MDLabel:
+        text: root.item_total if hasattr(root, 'item_total') else ""
+        size_hint_x: 0.2
+        halign: "center"
+    MDIconButton:
+        icon: "trash-can"
+        size_hint_x: 0.1
+        size_hint_y: 1
+        pos_hint: {"center_y": 0.5}
+        on_release: app.remove_from_bill(root) 
