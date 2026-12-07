@@ -1,0 +1,578 @@
+MDNavigationLayout:
+    ScreenManager:
+        id: screen_manager
+        MenuScreen:
+        InventoryScreen:
+        BillingScreen:
+        ChatbotScreen:
+        RecommendationScreen:
+
+    MDNavigationDrawer:
+        id: nav_drawer
+
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: "8dp"
+            spacing: "8dp"
+
+            MDLabel:
+                text: "Menu"
+                font_style: "H6"
+                size_hint_y: None
+                height: self.texture_size[1]
+
+            OneLineListItem:
+                text: "Home"
+                on_release:
+                    app.root.ids.screen_manager.current = "menu"
+                    nav_drawer.set_state("close")
+
+            OneLineListItem:
+                text: "Inventory"
+                on_release:
+                    app.root.ids.screen_manager.current = "inventory"
+                    nav_drawer.set_state("close")
+
+            OneLineListItem:
+                text: "Billing"
+                on_release:
+                    app.root.ids.screen_manager.current = "billing"
+                    nav_drawer.set_state("close")
+
+            OneLineListItem:
+                text: "Chatbot"
+                on_release:
+                    app.root.ids.screen_manager.current = "chatbot"
+                    nav_drawer.set_state("close")
+
+            OneLineListItem:
+                text: "Recommendations"
+                on_release:
+                    app.root.ids.screen_manager.current = "recommendation"
+                    nav_drawer.set_state("close")
+
+<MenuScreen>:
+    name: "menu"
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: 0
+        spacing: 0
+        canvas.before:
+            Color:
+                rgba: 0.98, 0.99, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # Top content (logo, welcome, subtitle)
+        AnchorLayout:
+            anchor_x: 'center'
+            anchor_y: 'top'
+            size_hint_y: None
+            height: "300dp"
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint: None, None
+                size: 500, 220
+                spacing: 8
+                AnchorLayout:
+                    anchor_x: 'center'
+                    anchor_y: 'top'
+                    Image:
+                        source: 'logo.png'
+                        size_hint: None, None
+                        size: 120, 120
+        MDLabel:
+            text: "Welcome to Grocery Store App"
+            halign: "center"
+                    font_style: "H5"
+                    theme_text_color: "Primary"
+                    size_hint_y: None
+                    height: "40dp"
+                MDLabel:
+                    text: "Your one-stop solution for inventory, billing, and more!"
+                    halign: "center"
+                    font_style: "Subtitle1"
+                    theme_text_color: "Secondary"
+                    size_hint_y: None
+                    height: "32dp"
+                    color: 0.2, 0.2, 0.2, 1
+
+        Widget:  # Spacer
+
+        # Bottom content (feature buttons)
+        AnchorLayout:
+            anchor_x: 'center'
+            anchor_y: 'bottom'
+            padding: [0, 0, 0, 40]
+            MDBoxLayout:
+                orientation: "horizontal"
+                spacing: 32
+                size_hint: None, None
+                size: 700, 56
+                MDRaisedButton:
+                    text: "Inventory"
+                    md_bg_color: 0.2, 0.7, 0.2, 1
+                    text_color: 1, 1, 1, 1
+                    font_size: "18sp"
+                    size_hint: None, None
+                    size: 150, 48
+                    on_release: app.root.ids.screen_manager.current = "inventory"
+                MDRaisedButton:
+                    text: "Billing"
+                    md_bg_color: 0.2, 0.6, 0.4, 1
+                    text_color: 1, 1, 1, 1
+                    font_size: "18sp"
+                    size_hint: None, None
+                    size: 150, 48
+                    on_release: app.root.ids.screen_manager.current = "billing"
+                MDRaisedButton:
+                    text: "Chatbot"
+                    md_bg_color: 0.2, 0.5, 0.7, 1
+                    text_color: 1, 1, 1, 1
+                    font_size: "18sp"
+                    size_hint: None, None
+                    size: 150, 48
+                    on_release: app.root.ids.screen_manager.current = "chatbot"
+        MDRaisedButton:
+                    text: "Recommendations"
+                    md_bg_color: 0.7, 0.7, 0.2, 1
+                    text_color: 1, 1, 1, 1
+                    font_size: "18sp"
+                    size_hint: None, None
+                    size: 180, 48
+                    on_release: app.root.ids.screen_manager.current = "recommendation"
+
+<InventoryScreen>:
+    name: "inventory"
+    on_enter: app.load_inventory()
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: 10
+        spacing: 10
+
+        MDTopAppBar:
+            title: "Inventory"
+            left_action_items: [["arrow-left", lambda x: app.root.ids.nav_drawer.set_state("toggle")]]
+
+        MDTextField:
+            id: product_input
+            hint_text: "Enter product name"
+
+        MDTextField:
+            id: code_input
+            hint_text: "Product Code"
+            readonly: True
+            disabled: True
+
+        MDTextField:
+            id: quantity_input
+            hint_text: "Enter quantity"
+            input_filter: "int"
+
+        MDTextField:
+            id: price_input
+            hint_text: "Enter price"
+            input_filter: "float"
+
+        MDTextField:
+            id: description_input
+            hint_text: "Enter description"
+
+        MDRaisedButton:
+            text: "Add to Inventory"
+            pos_hint: {"center_x": 0.5}
+            on_release: app.add_item()
+
+        MDLabel:
+            id: error_label
+            text: ""
+            halign: "center"
+            theme_text_color: "Error"
+            size_hint_y: None
+            height: "20dp"
+
+        MDLabel:
+            text: "Inventory List"
+            halign: "center"
+            theme_text_color: "Secondary"
+
+        MDBoxLayout:
+            size_hint_y: None
+            height: "30dp"
+            padding: "10dp"
+            spacing: "5dp"
+
+            MDLabel:
+                text: "Code"
+                bold: True
+                size_hint_x: 0.1
+
+            MDLabel:
+                text: "Product"
+                bold: True
+                size_hint_x: 0.2
+
+            MDLabel:
+                text: "Quantity per unit"
+                bold: True
+                size_hint_x: 0.2
+
+            MDLabel:
+                text: "Price per unit (Rs.)"
+                bold: True
+                size_hint_x: 0.2
+
+            MDLabel:
+                text: "Description"
+                bold: True
+                size_hint_x: 0.35
+
+        ScrollView:
+            MDList:
+                id: inventory_list
+
+<InventoryListItem@BoxLayout>:
+    code: ''
+    product_name: ''
+    quantity: ''
+    price: ''
+    description: ''
+    size_hint_y: None
+    height: "30dp"
+    padding: "5dp"
+    spacing: "5dp"
+    MDLabel:
+        text: root.code
+        size_hint_x: 0.1
+    MDLabel:
+        text: root.product_name
+        size_hint_x: 0.28
+    MDLabel:
+        text: root.quantity
+        size_hint_x: 0.15
+    MDLabel:
+        text: root.price
+        size_hint_x: 0.15
+    MDLabel:
+        text: root.description
+        size_hint_x: 0.3
+    MDIconButton:
+        id: edit_button
+        icon: "arrow-right"
+        size_hint_x: 0.07
+        size_hint_y: 1
+        pos_hint: {"center_y": 0.5}
+        on_release: app.fill_product_info(root)
+    MDIconButton:
+        id: delete_button
+        icon: "trash-can"
+        size_hint_x: 0.07
+        size_hint_y: 1
+        pos_hint: {"center_y": 0.5}
+        on_release: app.delete_product(root)
+
+<BillListItem@BoxLayout>:
+    size_hint_y: None
+    height: "30dp"
+    padding: "5dp"
+    spacing: "5dp"
+    MDLabel:
+        text: root.product_name if hasattr(root, 'product_name') else ""
+        size_hint_x: 0.35
+        halign: "left"
+    MDLabel:
+        text: root.quantity if hasattr(root, 'quantity') else ""
+        size_hint_x: 0.15
+        halign: "center"
+    MDLabel:
+        text: root.price if hasattr(root, 'price') else ""
+        size_hint_x: 0.2
+        halign: "center"
+    MDLabel:
+        text: root.item_total if hasattr(root, 'item_total') else ""
+        size_hint_x: 0.2
+        halign: "center"
+    MDIconButton:
+        icon: "trash-can"
+        size_hint_x: 0.1
+        size_hint_y: 1
+        pos_hint: {"center_y": 0.5}
+        on_release: app.remove_from_bill(root)
+
+<BillingScreen>:
+    name: "billing"
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 20
+
+        MDTopAppBar:
+            title: "Billing"
+            left_action_items: [["arrow-left", lambda x: app.root.ids.nav_drawer.set_state("toggle")]]
+
+        # Product selection block
+        MDLabel:
+            text: "Select Product to Add to Bill"
+            halign: "left"
+            theme_text_color: "Secondary"
+            size_hint_y: None
+            height: "30dp"
+
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint_y: None
+            height: "200dp"
+            spacing: 20
+
+            ScrollView:
+                size_hint_x: 0.6
+                MDList:
+                    id: billing_product_list
+
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_x: 0.4
+                spacing: 10
+
+                MDLabel:
+                    id: billing_selected_product
+                    text: "Product: -"
+                    halign: "left"
+                    size_hint_y: None
+                    height: "30dp"
+
+                MDLabel:
+                    id: billing_selected_price
+                    text: "Price: -"
+                    halign: "left"
+                    size_hint_y: None
+                    height: "30dp"
+
+                MDTextField:
+                    id: quantity_input_billing
+                    hint_text: "Quantity"
+                    input_filter: "int"
+                    size_hint_x: 1
+
+                MDRaisedButton:
+                    text: "Add to Bill"
+                    size_hint_x: 1
+                    on_release: app.add_to_bill()
+
+        # Bill summary
+        MDLabel:
+            text: "Bill Summary"
+            halign: "left"
+            theme_text_color: "Secondary"
+            size_hint_y: None
+            height: "30dp"
+
+        # Bill list header
+        MDBoxLayout:
+            size_hint_y: None
+            height: "30dp"
+            padding: "5dp"
+            spacing: "5dp"
+            MDLabel:
+                text: "Product"
+                bold: True
+                size_hint_x: 0.4
+                halign: "left"
+            MDLabel:
+                text: "Quantity"
+                bold: True
+                size_hint_x: 0.15
+                halign: "center"
+            MDLabel:
+                text: "Price"
+                bold: True
+                size_hint_x: 0.2
+                halign: "center"
+            MDLabel:
+                text: "Subtotal"
+                bold: True
+                size_hint_x: 0.25
+                halign: "center"
+
+        ScrollView:
+            size_hint_y: 0.5
+            MDList:
+                id: bill_list_items
+
+        # Total and invoice
+        MDBoxLayout:
+            size_hint_y: None
+            height: "40dp"
+            spacing: 10
+
+            MDLabel:
+                text: "Discount (%)"
+                size_hint_x: 0.3
+                halign: "right"
+
+            MDTextField:
+                id: discount_input_billing
+                hint_text: "0"
+                input_filter: "float"
+                size_hint_x: 0.2
+                on_text: app.calculate_total()
+
+            MDLabel:
+                text: "Total:"
+                size_hint_x: 0.2
+                halign: "right"
+
+            MDLabel:
+                id: total_label_billing
+                text: "0.00"
+                size_hint_x: 0.3
+                halign: "left"
+
+        MDRaisedButton:
+            text: "Generate Invoice"
+            size_hint_y: None
+            height: "40dp"
+            on_release: app.generate_invoice_and_clear()
+
+<ChatBubble@MDBoxLayout>:
+    orientation: 'horizontal'
+    size_hint_y: None
+    height: self.minimum_height
+    padding: [0, 0, 0, 0]
+    spacing: 0
+    Widget:
+        size_hint_x: None
+        width: 60 if root.halign == 'left' else 0
+    MDCard:
+        size_hint_x: 0.6
+        size_hint_y: None
+        height: self.minimum_height
+        padding: [16, 10, 16, 10]
+        md_bg_color: root.bg_color
+        elevation: 6
+        shadow_softness: 0.25
+        shadow_offset: [0, 2]
+        radius: [18, 18, 18, 18]
+        max_width: 400
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_x: 1
+            size_hint_y: None
+            height: self.minimum_height
+            MDLabel:
+                text: root.text
+                theme_text_color: 'Custom'
+                text_color: root.text_color
+                halign: root.halign
+                valign: 'middle'
+                size_hint_x: 1
+                size_hint_y: None
+                height: self.texture_size[1] + 20
+            MDLabel:
+                text: root.timestamp if hasattr(root, 'timestamp') else ""
+                font_style: "Caption"
+                theme_text_color: "Hint"
+                halign: root.halign
+                size_hint_y: None
+                height: self.texture_size[1] + 2
+    Widget:
+        size_hint_x: None
+        width: 60 if root.halign == 'right' else 0
+
+<ChatbotScreen>:
+    name: "chatbot"
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: 0
+        spacing: 0
+
+        MDTopAppBar:
+            title: "AI Chatbot"
+            left_action_items: [["arrow-left", lambda x: app.root.ids.nav_drawer.set_state("toggle")]]
+
+        MDBoxLayout:
+            orientation: "vertical"
+            md_bg_color: 0.97, 0.97, 0.97, 1
+            padding: [0, 0, 0, 0]
+            spacing: 0
+            size_hint_y: 1
+            ScrollView:
+                id: chatbot_scroll
+                BoxLayout:
+                    id: chatbot_history
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: self.minimum_height
+                    on_children: self.height = self.minimum_height; app.scroll_to_latest()
+                    spacing: 24
+                    padding: [18, 18, 18, 18]
+
+        MDBoxLayout:
+            size_hint_y: None
+            height: "56dp"
+            padding: [12, 8, 12, 8]
+            spacing: 10
+            md_bg_color: 0.97, 0.97, 0.97, 1
+            radius: [0, 0, 18, 18]
+            MDTextField:
+                id: chatbot_input
+                hint_text: "Ask me anything about your store..."
+                multiline: False
+                on_text_validate: app.on_chatbot_send()
+                size_hint_x: 0.85
+            MDRaisedButton:
+                text: "Send"
+                size_hint_x: 0.15
+                on_release: app.on_chatbot_send()
+
+<RecommendationScreen>:
+    name: "recommendation"
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: 16
+        spacing: 12
+
+        MDTopAppBar:
+            title: "Product Recommendations"
+            left_action_items: [["arrow-left", lambda x: app.root.ids.nav_drawer.set_state("toggle")]]
+
+        MDLabel:
+            text: "Select a product from the list to see what is commonly bought together, or view top combinations."
+            halign: "center"
+            theme_text_color: "Secondary"
+            size_hint_y: None
+            height: "32dp"
+
+        MDBoxLayout:
+            orientation: "horizontal"
+            spacing: 16
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_x: 0.35
+                MDLabel:
+                    text: "Products"
+                    halign: "center"
+                    theme_text_color: "Secondary"
+                    size_hint_y: None
+                    height: "32dp"
+                ScrollView:
+                    MDList:
+                        id: product_list_recommendation
+            MDBoxLayout:
+                orientation: "vertical"
+                size_hint_x: 0.65
+                MDRaisedButton:
+                    text: "Show Top Combinations"
+                    pos_hint: {"center_x": 0.5}
+                    on_release: app.show_recommendations_for_selected()
+                ScrollView:
+                    MDList:
+                        id: recommendation_list
+
+        MDLabel:
+            text: "Recommendations are based on commonly purchased combinations in your store."
+            halign: "center"
+            theme_text_color: "Hint"
+            size_hint_y: None
+            height: "32dp"

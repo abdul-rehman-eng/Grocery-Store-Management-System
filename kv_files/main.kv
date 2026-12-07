@@ -1,0 +1,54 @@
+#:kivy 2.0.0
+#:include kv_files/navigation.kv
+#:include kv_files/inventory.kv
+#:include kv_files/billing.kv
+#:include kv_files/chatbot.kv
+#:include kv_files/recommendation.kv
+
+<MainAppScreen>:
+    name: "mainapp"
+    MDNavigationLayout:
+        ScreenManager:
+            id: screen_manager
+            MenuScreen:
+            InventoryScreen:
+            BillingScreen:
+            ChatbotScreen:
+            RecommendationScreen:
+
+        MDNavigationDrawer:
+            id: nav_drawer
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: "8dp"
+                spacing: "8dp"
+                MDLabel:
+                    text: "Menu"
+                    font_style: "H6"
+                    size_hint_y: None
+                    height: self.texture_size[1]
+                OneLineListItem:
+                    text: "Home"
+                    on_release:
+                        app.main_screen.ids.screen_manager.current = "menu"
+                        app.main_screen.ids.nav_drawer.set_state("close")
+                OneLineListItem:
+                    text: "Inventory"
+                    on_release:
+                        app.main_screen.ids.screen_manager.current = "inventory"
+                        app.main_screen.ids.nav_drawer.set_state("close")
+                OneLineListItem:
+                    text: "Billing"
+                    on_release:
+                        app.main_screen.ids.screen_manager.current = "billing"
+                        app.main_screen.ids.nav_drawer.set_state("close")
+                OneLineListItem:
+                    text: "Chatbot"
+                    on_release:
+                        app.main_screen.ids.screen_manager.current = "chatbot"
+                        app.main_screen.ids.nav_drawer.set_state("close")
+                OneLineListItem:
+                    text: "Recommendations"
+                    on_release:
+                        app.main_screen.ids.screen_manager.current = "recommendation"
+                        app.main_screen.ids.nav_drawer.set_state("close") 

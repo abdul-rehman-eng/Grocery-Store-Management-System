@@ -1,0 +1,132 @@
+#:kivy 2.0.0
+
+<NavigationDrawer>:
+    id: nav_drawer
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: "8dp"
+        spacing: "8dp"
+
+        MDLabel:
+            text: "Menu"
+            font_style: "H6"
+            size_hint_y: None
+            height: self.texture_size[1]
+
+        OneLineListItem:
+            text: "Home"
+            on_release:
+                app.get_nav_drawer().set_state("close")
+                app.get_screen_manager().current = "menu"
+
+        OneLineListItem:
+            text: "Inventory"
+            on_release:
+                app.get_nav_drawer().set_state("close")
+                app.get_screen_manager().current = "inventory"
+
+        OneLineListItem:
+            text: "Billing"
+            on_release:
+                app.get_nav_drawer().set_state("close")
+                app.get_screen_manager().current = "billing"
+
+        OneLineListItem:
+            text: "Chatbot"
+            on_release:
+                app.get_nav_drawer().set_state("close")
+                app.get_screen_manager().current = "chatbot"
+
+        OneLineListItem:
+            text: "Recommendations"
+            on_release:
+                app.get_nav_drawer().set_state("close")
+                app.get_screen_manager().current = "recommendation"
+
+<MenuScreen>:
+    name: "menu"
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: 0
+        spacing: 0
+        canvas.before:
+            Color:
+                rgba: 0.98, 0.99, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # Top content (centered icon, welcome, subtitle)
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: "240dp"
+            spacing: 8
+            padding: 0, 32, 0, 0
+            MDIcon:
+                icon: "cart"
+                theme_text_color: "Custom"
+                text_color: 0.2, 0.7, 0.2, 1
+                font_size: "96sp"
+                halign: "center"
+                pos_hint: {"center_x": 0.5}
+            MDLabel:
+                text: "Welcome to Grocery Store App"
+                halign: "center"
+                font_style: "H5"
+                theme_text_color: "Primary"
+                size_hint_y: None
+                height: "40dp"
+            MDLabel:
+                text: "Your one-stop solution for inventory, billing, and more!"
+                halign: "center"
+                font_style: "Subtitle1"
+                theme_text_color: "Secondary"
+                size_hint_y: None
+                height: "32dp"
+                color: 0.2, 0.2, 0.2, 1
+
+        Widget:  # Spacer
+
+        # Bottom content (feature buttons)
+        AnchorLayout:
+            anchor_x: 'center'
+            anchor_y: 'bottom'
+            padding: [0, 0, 0, 40]
+            MDBoxLayout:
+                orientation: "horizontal"
+                spacing: 32
+                size_hint: None, None
+                size: 700, 56
+                MDRaisedButton:
+                    text: "Inventory"
+                    md_bg_color: 0.2, 0.7, 0.2, 1
+                    text_color: 1, 1, 1, 1
+                    font_size: "18sp"
+                    size_hint: None, None
+                    size: 150, 48
+                    on_release: app.get_screen_manager().current = "inventory"
+                MDRaisedButton:
+                    text: "Billing"
+                    md_bg_color: 0.2, 0.6, 0.4, 1
+                    text_color: 1, 1, 1, 1
+                    font_size: "18sp"
+                    size_hint: None, None
+                    size: 150, 48
+                    on_release: app.get_screen_manager().current = "billing"
+                MDRaisedButton:
+                    text: "Chatbot"
+                    md_bg_color: 0.2, 0.5, 0.7, 1
+                    text_color: 1, 1, 1, 1
+                    font_size: "18sp"
+                    size_hint: None, None
+                    size: 150, 48
+                    on_release: app.get_screen_manager().current = "chatbot"
+                MDRaisedButton:
+                    text: "Recommendations"
+                    md_bg_color: 0.7, 0.7, 0.2, 1
+                    text_color: 1, 1, 1, 1
+                    font_size: "18sp"
+                    size_hint: None, None
+                    size: 180, 48
+                    on_release: app.get_screen_manager().current = "recommendation"
